@@ -1,10 +1,5 @@
 <?php
 
-/**
- * Update the CSP rules for Perto Digital Accessibility plugin without overwritting the master theme Headers 
- * Contains a specific rule to ensure the SST loads properly
- */
-
 add_action('wp_headers', function (array $headers): array {
     if (empty($headers['Content-Security-Policy'])) {
         return $headers;
@@ -36,7 +31,7 @@ add_action('wp_headers', function (array $headers): array {
         'worker-src'  => ['blob:'],
         'connect-src' => ['blob:', 'https://sgtmbr.greenpeace.org'],
         'img-src'     => ['blob:', 'https://sgtmbr.greenpeace.org'],
-        'script-src'  => ['https://sgtmbr.greenpeace.org'],
+        'script-src'  => ["'unsafe-eval'", 'blob:', 'https://sgtmbr.greenpeace.org'],
         'frame-src'   => ['https://sgtmbr.greenpeace.org'],
     ];
 
@@ -58,4 +53,5 @@ add_action('wp_headers', function (array $headers): array {
     $headers['Content-Security-Policy'] = implode('; ', $rebuilt) . ';';
 
     return $headers;
-}, 11);
+}, 11); 
+
